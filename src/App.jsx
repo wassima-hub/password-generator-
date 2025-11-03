@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import {Toaster,toast} from 'react-hot-toast';
 function App() {
   const [length, setLength] = useState(8);
   const [letters, setLetters] = useState(false);
@@ -12,6 +12,11 @@ function App() {
     let arrNumbers = "0123456789".split("");
     let arrSymbols = "@#$%^&*!?".split("");
 
+    if(!letters && !numbers && !symbols ){
+      toast.error("Vous devez choisir au moins une option !");
+      return;
+    };
+  
     let arrays = [];
 
     if (letters) arrays = arrays.concat(arrLetters);
@@ -79,7 +84,9 @@ return (
     <button type="button" onClick={generatePassword}>
       Generate
     </button>
+    <Toaster position="top-center" reverseOrder={false}></Toaster>
   </div>
+  
 );
 }
 export default App;
